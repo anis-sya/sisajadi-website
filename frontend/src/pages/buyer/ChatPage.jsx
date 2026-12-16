@@ -32,7 +32,7 @@ export default function ChatPage() {
         </div>
 
         <div className="md:col-span-2">
-          <ChatBox key={aktif.id} />
+          <ChatBox key={aktif.id} produk={aktif.produk} />
         </div>
       </div>
     </div>

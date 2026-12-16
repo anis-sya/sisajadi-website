@@ -7,7 +7,7 @@ const contohPesan = [
   { id: 2, dariSaya: true, teks: "Masih, sekitar 5 kg." },
 ];
 
-export default function ChatBox() {
+export default function ChatBox({ produk }) {
   const [pesan, setPesan] = useState(contohPesan);
   const [teks, setTeks] = useState("");
 
@@ -19,6 +19,10 @@ export default function ChatBox() {
 
   return (
     <div className="flex h-[500px] flex-col rounded-xl border border-slate-200 bg-white">
+      <div className="border-b border-slate-200 bg-forest/5 px-4 py-2">
+  <p className="text-xs text-slate-500">Produk yang dibahas</p>
+  <p className="text-sm font-semibold text-forest">{produk}</p>
+</div>  
       <div className="flex-1 space-y-2 overflow-y-auto p-4">
         {pesan.map((p) => (
           <div key={p.id} className={p.dariSaya ? "text-right" : "text-left"}>
